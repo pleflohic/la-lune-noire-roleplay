@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chroniques de la Lune Noire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =================== ÉCRAN CLÉ API =================== -->
+<div id="screen-api" class="screen active">
+  <div class="screen-center">
+    <div class="logo-area">
+      <h1>Chroniques de la Lune Noire</h1>
+      <p class="tagline">&amp; Gobor Bay — Jeu de Rôle Solo</p>
+    </div>
+    <div class="api-form">
+      <div class="provider-tabs">
+        <button id="tab-anthropic" class="tab-btn active">Anthropic</button>
+        <button id="tab-openrouter" class="tab-btn">OpenRouter</button>
+      </div>
+      <label class="field-label" id="key-label">Clé API Anthropic</label>
+      <input type="password" id="api-key-input" class="input-field" placeholder="sk-ant-...">
+      <div id="or-options" class="hidden">
+        <label class="field-label">Modèle OpenRouter</label>
+        <input type="text" id="or-model-input" class="input-field"
+               list="or-models-list"
+               placeholder="google/gemini-2.0-flash-exp:free"
+               value="google/gemini-2.0-flash-exp:free">
+        <datalist id="or-models-list">
+          <option value="google/gemini-2.0-flash-exp:free">
+          <option value="google/gemini-2.5-pro-exp-03-25:free">
+          <option value="meta-llama/llama-4-maverick:free">
+          <option value="mistralai/mistral-small-3.1-24b-instruct:free">
+          <option value="anthropic/claude-3.5-haiku">
+          <option value="anthropic/claude-sonnet-4">
+        </datalist>
+        <p class="or-note">Les modèles <code>:free</code> sont gratuits sur openrouter.ai</p>
+      </div>
+      <button id="api-key-btn" class="btn-primary">Entrer dans l'obscurité</button>
+      <div id="has-save-indicator" class="save-notice hidden">
+        Une sauvegarde a été trouvée — entrez votre clé pour la reprendre.
+      </div>
+      <div id="api-error" class="error-msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================ CRÉATION DE PERSONNAGE ================ -->
+<div id="screen-creation" class="screen hidden">
+  <div class="creation-wrapper">
+    <div class="creation-card">
+      <div class="creation-header">
+        <h2 id="creation-step-label">Origine</h2>
+        <span class="step-badge">Étape <span id="step-num">1</span> / 8</span>
+      </div>
+      <div id="creation-content" class="creation-body"></div>
+      <div class="creation-footer">
+        <button id="prev-step" class="btn-ghost">← Précédent</button>
+        <button id="next-step" class="btn-primary">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== ÉCRAN DE JEU =================== -->
+<div id="screen-game" class="screen hidden">
+
+  <aside id="sidebar">
+
+    <div class="sb-section sb-top">
+      <div id="sb-name" class="char-name">—</div>
+      <div id="sb-class" class="char-meta">—</div>
+      <div id="sb-location" class="char-location">—</div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Niveau &amp; XP</div>
+      <div id="sb-level" class="sb-level-text">Niveau 1</div>
+      <div class="bar-track"><div id="sb-xp-bar" class="bar-fill xp" style="width:0%"></div></div>
+      <div id="sb-xp-text" class="bar-text">0 / 1000 XP</div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Points de vie</div>
+      <div class="bar-track hp-track"><div id="sb-hp-bar" class="bar-fill hp" style="width:100%"></div></div>
+      <div id="sb-hp-text" class="bar-text">—</div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Caractéristiques</div>
+      <div class="stats-mini-grid">
+        <div class="stat-mini" id="sb-stat-FOR"><div class="s-name">FOR</div><div class="s-val">—</div><div class="s-mod">—</div></div>
+        <div class="stat-mini" id="sb-stat-DEX"><div class="s-name">DEX</div><div class="s-val">—</div><div class="s-mod">—</div></div>
+        <div class="stat-mini" id="sb-stat-CON"><div class="s-name">CON</div><div class="s-val">—</div><div class="s-mod">—</div></div>
+        <div class="stat-mini" id="sb-stat-INT"><div class="s-name">INT</div><div class="s-val">—</div><div class="s-mod">—</div></div>
+        <div class="stat-mini" id="sb-stat-SAG"><div class="s-name">SAG</div><div class="s-val">—</div><div class="s-mod">—</div></div>
+        <div class="stat-mini" id="sb-stat-CHA"><div class="s-name">CHA</div><div class="s-val">—</div><div class="s-mod">—</div></div>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Conditions</div>
+      <div id="sb-conditions"><span class="muted-text">Aucune</span></div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Compétences</div>
+      <ul id="sb-skills" class="sb-list"></ul>
+    </div>
+
+    <div class="sb-section" id="sb-spell-section">
+      <div class="sb-label">Sorts &amp; Emplacements</div>
+      <ul id="sb-spells" class="sb-list"></ul>
+      <ul id="sb-slots" class="sb-list slots-list"></ul>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Inventaire</div>
+      <ul id="sb-inventory" class="sb-list"></ul>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Quêtes actives</div>
+      <ul id="sb-quests" class="sb-list"></ul>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Relations PNJ</div>
+      <ul id="sb-npcs" class="sb-list npc-list"></ul>
+    </div>
+
+    <div class="sb-actions">
+      <button id="save-btn"   class="btn-action">💾 Sauvegarder</button>
+      <button id="export-btn" class="btn-action">📤 Exporter JSON</button>
+      <button id="import-btn" class="btn-action">📥 Importer JSON</button>
+      <button id="new-game-btn" class="btn-action danger">✕ Nouveau jeu</button>
+    </div>
+
+  </aside>
+
+  <div id="main-area">
+    <div id="journal"></div>
+    <div id="controls">
+      <div id="choices-container"></div>
+      <div id="free-input-row">
+        <input type="text" id="free-input" placeholder="Décrivez librement votre action…">
+        <button id="send-btn">Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="notification"></div>
+
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
